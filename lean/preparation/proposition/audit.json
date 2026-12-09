@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak inequalities include d and d squared. For dimension one the endpoints coincide and just n equals one is required.",
+      "clause": "dimension-and-range",
+      "conclusion": "For every eligible pair of numbers the target requires a real action matrix, with unistochasticity and exact-value conditions on that witness.",
+      "definitions": "A real matrix on two copies of Fin d is the paper’s square transition action in the common classical basis.",
+      "dependencies": "The dimension convention is in Section II.A, and the interval is stated in Section IV.A between Corollary 18 and Eq. (53).",
+      "hypotheses": "Positivity of d makes every eligible integer n positive, so representing the bounded integer n by a natural number preserves its domain.",
+      "nonvacuity": "For every positive d the interval contains n equal to d. Proposition 17 supplies a witness for this endpoint.",
+      "quantifiers": "The statement quantifies over each positive dimension and every integer in its closed interval before choosing the witness T.",
+      "scope_and_credit": "Korzekwa, Czachórski, Puchała and Życzkowski raise the expectation in the unistochastic subsection. The manuscript explicitly adopts that context for T.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unitary witness can have zero entries. The identity and Fourier matrices witness the two actions used in Proposition 17.",
+      "clause": "unistochastic-action",
+      "conclusion": "The formal predicate identifies exactly the classical actions with a complex unitary lift in the chosen basis.",
+      "definitions": "The complex norm squared is entrywise squared modulus. Matrix.unitaryGroup supplies the unitary condition on U.",
+      "dependencies": "Section II.A on page 4 states the entrywise unitary criterion, which Proposition 15 uses in Section IV.A.",
+      "hypotheses": "The unitary is square of the same dimension as T. Unitarity entails nonnegative entries with both row and column sums equal to one for T.",
+      "nonvacuity": "The identity unitary gives such an action in every dimension allowed by the outer proposition.",
+      "quantifiers": "A single complex unitary witness must realize all row and column entries of the same matrix T.",
+      "scope_and_credit": "The unitary quantifier applies to the action T. Individual channels in a distinguishable family range over all channels with that action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries of T and singular Choi matrices are allowed. In dimension one the sole trace constraint sets the Choi entry equal to one.",
+      "clause": "choi-channel-and-classical-action",
+      "conclusion": "At (k,l),(k,l) the Choi entry is the k-th output population on the l-th basis projector, exactly the entry of T in Eq. (8).",
+      "definitions": "Use J equal to d times the normalized matrix in Eq. (4). Its entry with indices (k,l),(k′,l′) is the k,k′ entry of the image of the matrix unit l,l′.",
+      "dependencies": "The Choi correspondence in Eq. (4) and classical action in Eqs. (2) and (8) give the two conversions. The complex coercion preserves the real population.",
+      "hypotheses": "Positive semidefiniteness is the Choi condition for complete positivity. The output partial trace is the identity for a trace-preserving map in this convention.",
+      "nonvacuity": "A complex unitary lift of T induces a channel by conjugation, whose Choi matrix meets the action and trace conditions.",
+      "quantifiers": "The partial trace equation is required for all input index pairs, and the diagonal equation is required for every output and input basis pair.",
+      "scope_and_credit": "The paper uses a trace-one Jamiołkowski state. The frozen manuscript and Lean consistently use the scaling by the positive system dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Schmidt rank at most d permits an ancilla of dimension d by a common isometric embedding. A singular B allows smaller Schmidt rank, including product inputs.",
+      "clause": "single-use-common-input",
+      "conclusion": "Each joint output is the stated congruence of the corresponding Choi matrix and is a density matrix because the channel preserves trace.",
+      "definitions": "The entries of B encode the pure input with system index l and ancilla index r. The block matrix L is identity on the output tensored with B.",
+      "dependencies": "Section II.B uses a pure bipartite input in Eq. (15), Section IV.A writes a Schmidt expansion in Eq. (42), and Eq. (92) gives the local action pattern.",
+      "hypotheses": "The sum of the squared moduli of the coefficients is one. A pure component of positive weight in any successful mixed input inherits every orthogonality condition by support inclusion.",
+      "nonvacuity": "In positive dimension one product basis vector provides a normalized coefficient matrix, and entangled vectors are available when the dimension exceeds one.",
+      "quantifiers": "For a proposed family size, the existential quantifiers choose one coefficient matrix B and the entire indexed family of Choi matrices.",
+      "scope_and_credit": "This is the unrestricted M from Definition 2. The simultaneous state discrimination strategy uses one channel call followed by a joint measurement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton family has no distinct pair to check. For larger families, channels at distinct indices must actually differ because identical trace-one outputs cannot have zero product.",
+      "clause": "joint-output-orthogonality",
+      "conclusion": "Orthogonal support projections give a single joint measurement identifying every channel perfectly. A perfect measurement in turn forces pairwise orthogonal supports.",
+      "definitions": "For positive semidefinite matrices, the zero product is equivalent to orthogonal ranges. These ranges are the supports of the density matrices.",
+      "dependencies": "Section II.B after Eq. (12) gives the orthogonal-support criterion. Equation (41) applies the zero-product criterion to candidate channels.",
+      "hypotheses": "The outputs are positive semidefinite by congruence and have trace one by the channel and input conditions.",
+      "nonvacuity": "Any channel with action T and any normalized input give a valid singleton. In general at most d squared nonzero orthogonal supports fit in the joint output space.",
+      "quantifiers": "Every index uses a channel with the same action, and all distinct pairs are checked against the outputs of the same input.",
+      "scope_and_credit": "The criterion is imposed on CPTP channels through their outputs on one input. The special unitary and phase constructions are sufficient witnesses in cited cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to d squared, the larger size exceeds the joint dimension bound. At dimension one this also treats the lower endpoint.",
+      "clause": "exact-maximum-at-the-same-action",
+      "conclusion": "The Lean proposition states positive attainability of every exact value in the interval. The existence question is represented by that proposition.",
+      "definitions": "The exact maximum in Definition 2 is characterized by admitting size n and excluding size n plus one since admissible families restrict to smaller subfamilies.",
+      "dependencies": "Definition 2 supplies the maximum, and Section IV.A gives its proposed range. The exclusion inference uses restriction of an indexed family while retaining the common input.",
+      "hypotheses": "The common classical action is unistochastic and the dimension and requested size meet the bounds stated earlier in the proposition.",
+      "nonvacuity": "Proposition 17 reaches both endpoints and Proposition 26 reaches three in dimension two, so the endpoints and small-dimensional cases are substantive.",
+      "quantifiers": "The two family-size subclauses use one witness T. The negation ranges over every possible family of size n plus one and every common input for it.",
+      "scope_and_credit": "Propositions 17 and 26 by the paper’s authors cover the endpoints and the qubit case. Appendix D discusses a conditional lower-bound construction and leaves exactness to be shown.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e967a6aec7ea6573f10db4a06029599a51b742984ce5d36c4bcf762f2efad0a",
+  "repository": "lean4human/L4H-20261209-182139-F0AB-KorzekwaChannelDistinguishabilityRange",
+  "reviewer_operation": "site-review-42zlQ2wBs8HldW4YEIUTwMdG3eh-Qw_Wi2r25Xybiuo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the complete frozen question and the operational equivalences in its assumptions. They map the positive dimension and closed integer interval to the outer quantifiers, the unitary lift to the chosen action, and the Choi conditions to all CPTP channels with that action. One common normalized pure input and all distinct output pairs recover the permitted discrimination protocol. The family-size conditions require attainment and exclude the next size for the same action, which excludes all larger families by restriction. The authors’ endpoint and qubit results are credited as the solved cases of this range question.",
+  "source_digest": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06",
+  "target_id": "proposition"
+}

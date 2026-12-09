@@ -24,6 +24,30 @@
           "value": "若借助若干经典跃迁矩阵相同的量子信道来编码消息，并要求一次使用即可准确识别所选信道，则最大消息数由 $M(T)$ 给出。本题考察各维数中能够实现哪些最大消息数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is excluded. Dimension one collapses the interval, and the paper verifies both endpoints via I and W and the remaining value in dimension two via Eq. (90).",
+        "correspondence": {
+          "conclusion": "Every integer in the closed interval has a witness action for which some family attains that size and all families of the next size are excluded.",
+          "correspondence": "The Lean predicates encode unitarity of the lift, positivity and output partial trace of Choi matrices, and a shared normalized coefficient matrix for testing all output pairs.",
+          "definitions": "Definition 2, Eqs. (4), (8), (15) and (41) identify perfect one-use channel discrimination, classical action, the rescaled Choi matrix and pairwise orthogonal outputs.",
+          "hypotheses": "The two system dimensions agree and are positive. The chosen action is unistochastic and each channel is completely positive and trace preserving with that same action.",
+          "reviewer": "site-review-42zlQ2wBs8HldW4YEIUTwMdG3eh-Qw_Wi2r25Xybiuo",
+          "scope": "The explicit unistochastic witness follows the heading and immediate context of the paper’s expectation. It concerns unrestricted M and allows every CPTP realization of T.",
+          "source_statement": "ArXiv v3, Section IV.A, page 9, right column after Corollary 18 and before Eq. (53), expects all values between d and d squared for M(T)."
+        },
+        "dependencies": "Mathlib provides finite complex matrix operations, unitarity and positive semidefiniteness. Correspondence uses the Choi representation, Schmidt rank and discrimination by orthogonal supports.",
+        "domains": "The system and ancillary spaces are complex of dimension d, and the action is a real square matrix. Positive dimensions turn the bounded integer range into a natural-number range.",
+        "evidence": {
+          "audit_sha256": "2eb1e1dafcb182265aa127ff1a08177f32fb2606086e5e02c25623a70b4a6a96",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e967a6aec7ea6573f10db4a06029599a51b742984ce5d36c4bcf762f2efad0a"
+        },
+        "nonvacuity": "Every positive dimension has a nonempty requested range and the identity is unistochastic. The trace-one outputs rule out empty supports and hence repeated channels within any successful family.",
+        "preparer": "site-publication-1cb31479ca8d33d4eeeb8ed51d10a5f07ceef57f",
+        "reviewer": "site-review-42zlQ2wBs8HldW4YEIUTwMdG3eh-Qw_Wi2r25Xybiuo",
+        "source_sha256": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06",
+        "target_digest": "98c8768927e64c67bc70a25b71738f888929cea13b7d524b5dddac64ba3347c4"
+      },
       "source": {
         "authors": [
           "Kamil Korzekwa",
@@ -37,7 +61,7 @@
         "revision": "1cb31479ca8d33d4eeeb8ed51d10a5f07ceef57f",
         "sha256": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98c8768927e64c67bc70a25b71738f888929cea13b7d524b5dddac64ba3347c4"
     }
   }
