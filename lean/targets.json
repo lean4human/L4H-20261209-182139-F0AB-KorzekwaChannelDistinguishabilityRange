@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182139-F0AB-KorzekwaChannelDistinguishabilityRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a fixed unistochastic classical action $T$ on a $d$-dimensional system, let $M(T)$ be the maximum size of a family of quantum channels with classical action $T$ that can be perfectly distinguished by a single use of the unknown channel. One common input state and a measurement of the joint output are allowed. The input may be entangled with an auxiliary system.\n\nFor every positive integer $d$ and every integer $n$ with $d\\le n\\le d^2$, is there a $d\\times d$ unistochastic matrix $T$ with $M(T)=n$? Equivalently, for this same $T$ there must be a distinguishable family of $n$ channels and no distinguishable family of $n+1$ channels.",
+          "title": "Attainable channel distinguishability numbers for unistochastic classical actions",
+          "value": "The exact maximum $M(T)$ counts the number of messages that can be encoded by choosing quantum channels that all implement the same classical transition matrix and can be identified perfectly in one use. The question asks which such capacities occur in each dimension."
+        },
+        "zh": {
+          "statement": "在 $d$ 维系统上固定一个酉随机经典作用 $T$。设 $M(T)$ 为经典作用均为 $T$ 且可完美区分的一组量子信道的最大个数。区分时仅使用一次未知信道，对所有候选信道使用同一个输入态，并对联合输出做测量。输入态可以与辅助系统纠缠。\n\n对每个正整数 $d$ 和每个满足 $d\\le n\\le d^2$ 的整数 $n$，是否存在一个 $d\\times d$ 酉随机矩阵 $T$，使得 $M(T)=n$？等价地，在同一个 $T$ 下，存在一组可完美区分的 $n$ 个信道，并且不存在一组可完美区分的 $n+1$ 个信道。",
+          "title": "酉随机经典作用的信道可区分数取值",
+          "value": "若借助若干经典跃迁矩阵相同的量子信道来编码消息，并要求一次使用即可准确识别所选信道，则最大消息数由 $M(T)$ 给出。本题考察各维数中能够实现哪些最大消息数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kamil Korzekwa",
+          "Stanisław Czachórski",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "§ IV.A, p. 9, right column, paragraph between Corollary 18 and Eq. (53), beginning “For a general matrix T one expects”.",
+        "path": "README.md",
+        "prior_credit": "Korzekwa, Czachórski, Puchała and Życzkowski give both exact endpoints in Proposition 17 and settle the range in dimension two in Proposition 26. Appendix D describes a conditional construction of d+1 distinguishable unitaries, with a normalization discrepancy between its displayed matrix and Eq. (9).",
+        "revision": "1cb31479ca8d33d4eeeb8ed51d10a5f07ceef57f",
+        "sha256": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06"
+      },
+      "state": "preparing",
+      "target_digest": "98c8768927e64c67bc70a25b71738f888929cea13b7d524b5dddac64ba3347c4"
+    }
+  }
 }
