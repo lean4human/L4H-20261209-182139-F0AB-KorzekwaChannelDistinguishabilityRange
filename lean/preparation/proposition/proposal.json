@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$ and every integer $n$ with $d\\le n\\le d^2$, is there a $d\\times d$ unistochastic matrix $T$ with $M(T)=n$?",
+      "id": "dimension-and-range",
+      "lean_fragment": "∀ d : ℕ, 0 < d → ∀ n : ℕ, d ≤ n → n ≤ d ^ 2 →\n    ∃ T : Matrix (Fin d) (Fin d) ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Unistochastic means that there exists a complex unitary matrix $U$ with $T_{kl}=|U_{kl}|^2$ for every $k,l$.",
+      "id": "unistochastic-action",
+      "lean_fragment": "∃ U : Matrix (Fin d) (Fin d) ℂ, U ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    ∀ k l, T k l = ‖U k l‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All channels act on complex $d\\times d$ matrices and are completely positive and trace preserving. In the distinguished basis, the classical action of a channel $\\Phi$ is $T_{kl}=\\langle k|\\Phi(|l\\rangle\\langle l|)|k\\rangle$.",
+      "id": "choi-channel-and-classical-action",
+      "lean_fragment": "J.PosSemidef ∧\n    (∀ l l' : Fin d, (∑ k : Fin d, J (k, l) (k, l')) = (if l = l' then 1 else 0)) ∧\n    ∀ k l, J (k, l) (k, l) = (T k l : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One common input state and a measurement of the joint output are allowed. The input may be entangled with an auxiliary system.",
+      "id": "single-use-common-input",
+      "lean_fragment": "∃ (B : Matrix (Fin d) (Fin d) ℂ) (J : Fin n → ChannelDistinguishabilityChoiMatrix d),\n    let L : ChannelDistinguishabilityChoiMatrix d :=\n      Matrix.of fun x y => if x.1 = y.1 then B x.2 y.2 else 0\n    let output : Fin n → ChannelDistinguishabilityChoiMatrix d :=\n      fun s => L * J s * L.conjTranspose\n    (∑ r : Fin d, ∑ l : Fin d, ‖B r l‖ ^ 2) = (1 : ℝ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Perfect distinguishability is equivalent to $\\rho_s\\rho_t=0$ for all distinct $s,t$.",
+      "id": "joint-output-orthogonality",
+      "lean_fragment": "(∀ s, channelDistinguishabilityHasAction T (J s)) ∧\n    ∀ s t : Fin n, s ≠ t → output s * output t = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for this same $T$ there must be a distinguishable family of $n$ channels and no distinguishable family of $n+1$ channels.",
+      "id": "exact-maximum-at-the-same-action",
+      "lean_fragment": "channelDistinguishabilityUnistochastic T ∧\n      channelDistinguishabilityAdmits T n ∧\n      ¬ channelDistinguishabilityAdmits T (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1cb31479ca8d33d4eeeb8ed51d10a5f07ceef57f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks which exact maxima occur in each dimension within the unistochastic class. The same chosen action must admit a family of the requested size and exclude every family at the next size.",
+      "credit": "Korzekwa, Czachórski, Puchała and Życzkowski raise the range question in Section IV.A, prove the endpoints in Proposition 17 and handle the qubit case in Proposition 26. Appendix D gives a conditional lower-bound construction with a normalization discrepancy in its printed matrix.",
+      "motivation": "Channels with a common classical transition matrix can still encode different messages in their quantum action. The exact maximum is how many messages a single use can identify perfectly with a common input and a joint measurement.",
+      "statement": "For a fixed unistochastic classical action $T$ on a $d$-dimensional system, let $M(T)$ be the maximum size of a family of quantum channels with classical action $T$ that can be perfectly distinguished by a single use of the unknown channel. One common input state and a measurement of the joint output are allowed. The input may be entangled with an auxiliary system.\n\nFor every positive integer $d$ and every integer $n$ with $d\\le n\\le d^2$, is there a $d\\times d$ unistochastic matrix $T$ with $M(T)=n$? Equivalently, for this same $T$ there must be a distinguishable family of $n$ channels and no distinguishable family of $n+1$ channels.",
+      "title": "Attainable channel distinguishability numbers for unistochastic classical actions"
+    },
+    "zh": {
+      "contribution": "对每个正维数及闭区间内的每个整数，目标要求选择一个酉随机作用，使它既允许指定大小的完美区分族，又排除所有大一个单位的族。",
+      "credit": "Korzekwa、Czachórski、Puchała 和 Życzkowski 在第 IV.A 节提出此取值问题，在命题 17 确立端点，在命题 26 解决二维情形。附录 D 构造有条件的下界，所印矩阵的归一化与式 (9) 有出入。",
+      "motivation": "共享同一个经典跃迁矩阵的信道仍能用量子作用编码不同消息。精确最大值表示仅调用一次未知信道并测量联合输出时，可以完美识别的最大消息数。",
+      "statement": "在 $d$ 维系统上固定一个酉随机经典作用 $T$。设 $M(T)$ 为经典作用均为 $T$ 且可完美区分的一组量子信道的最大个数。区分时仅使用一次未知信道，对所有候选信道使用同一个输入态，并对联合输出做测量。输入态可以与辅助系统纠缠。\n\n对每个正整数 $d$ 和每个满足 $d\\le n\\le d^2$ 的整数 $n$，是否存在一个 $d\\times d$ 酉随机矩阵 $T$，使得 $M(T)=n$？等价地，在同一个 $T$ 下，存在一组可完美区分的 $n$ 个信道，并且不存在一组可完美区分的 $n+1$ 个信道。",
+      "title": "酉随机经典作用的信道可区分数取值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182139-F0AB-KorzekwaChannelDistinguishabilityRange",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is excluded. Dimension one collapses the interval, and the paper verifies both endpoints via I and W and the remaining value in dimension two via Eq. (90).",
+    "correspondence": {
+      "conclusion": "Every integer in the closed interval has a witness action for which some family attains that size and all families of the next size are excluded.",
+      "correspondence": "The Lean predicates encode unitarity of the lift, positivity and output partial trace of Choi matrices, and a shared normalized coefficient matrix for testing all output pairs.",
+      "definitions": "Definition 2, Eqs. (4), (8), (15) and (41) identify perfect one-use channel discrimination, classical action, the rescaled Choi matrix and pairwise orthogonal outputs.",
+      "hypotheses": "The two system dimensions agree and are positive. The chosen action is unistochastic and each channel is completely positive and trace preserving with that same action.",
+      "reviewer": "site-review-42zlQ2wBs8HldW4YEIUTwMdG3eh-Qw_Wi2r25Xybiuo",
+      "scope": "The explicit unistochastic witness follows the heading and immediate context of the paper’s expectation. It concerns unrestricted M and allows every CPTP realization of T.",
+      "source_statement": "ArXiv v3, Section IV.A, page 9, right column after Corollary 18 and before Eq. (53), expects all values between d and d squared for M(T)."
+    },
+    "dependencies": "Mathlib provides finite complex matrix operations, unitarity and positive semidefiniteness. Correspondence uses the Choi representation, Schmidt rank and discrimination by orthogonal supports.",
+    "domains": "The system and ancillary spaces are complex of dimension d, and the action is a real square matrix. Positive dimensions turn the bounded integer range into a natural-number range.",
+    "nonvacuity": "Every positive dimension has a nonempty requested range and the identity is unistochastic. The trace-one outputs rule out empty supports and hence repeated channels within any successful family.",
+    "preparer": "site-publication-1cb31479ca8d33d4eeeb8ed51d10a5f07ceef57f",
+    "reviewer": "site-review-42zlQ2wBs8HldW4YEIUTwMdG3eh-Qw_Wi2r25Xybiuo",
+    "source_sha256": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06",
+    "target_digest": "98c8768927e64c67bc70a25b71738f888929cea13b7d524b5dddac64ba3347c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kamil Korzekwa",
+      "Stanisław Czachórski",
+      "Zbigniew Puchała",
+      "Karol Życzkowski"
+    ],
+    "locator": "§ IV.A, p. 9, right column, paragraph between Corollary 18 and Eq. (53), beginning “For a general matrix T one expects”.",
+    "path": "README.md",
+    "prior_credit": "Korzekwa, Czachórski, Puchała and Życzkowski give both exact endpoints in Proposition 17 and settle the range in dimension two in Proposition 26. Appendix D describes a conditional construction of d+1 distinguishable unitaries, with a normalization discrepancy between its displayed matrix and Eq. (9).",
+    "revision": "1cb31479ca8d33d4eeeb8ed51d10a5f07ceef57f",
+    "sha256": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06"
+  },
+  "source_digest": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06",
+  "sources": {
+    "README.md": {
+      "sha256": "a81c870b8f0074c81b8838589379bf8b8b8f1bb018c973d6a3baadbd14197b06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev ChannelDistinguishabilityChoiMatrix (d : ℕ) :=\n  Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n\n/-- An action given by the entrywise squared moduli of a unitary matrix. -/\ndef channelDistinguishabilityUnistochastic {d : ℕ}\n    (T : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∃ U : Matrix (Fin d) (Fin d) ℂ, U ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    ∀ k l, T k l = ‖U k l‖ ^ 2\n\n/-- The unnormalized Choi matrix of a channel with classical action T. -/\ndef channelDistinguishabilityHasAction {d : ℕ}\n    (T : Matrix (Fin d) (Fin d) ℝ) (J : ChannelDistinguishabilityChoiMatrix d) : Prop :=\n  J.PosSemidef ∧\n    (∀ l l' : Fin d, (∑ k : Fin d, J (k, l) (k, l')) = (if l = l' then 1 else 0)) ∧\n    ∀ k l, J (k, l) (k, l) = (T k l : ℂ)\n\n/-- A common pure input gives pairwise orthogonal output supports for the family. -/\ndef channelDistinguishabilityAdmits {d : ℕ}\n    (T : Matrix (Fin d) (Fin d) ℝ) (n : ℕ) : Prop :=\n  ∃ (B : Matrix (Fin d) (Fin d) ℂ) (J : Fin n → ChannelDistinguishabilityChoiMatrix d),\n    let L : ChannelDistinguishabilityChoiMatrix d :=\n      Matrix.of fun x y => if x.1 = y.1 then B x.2 y.2 else 0\n    let output : Fin n → ChannelDistinguishabilityChoiMatrix d :=\n      fun s => L * J s * L.conjTranspose\n    (∑ r : Fin d, ∑ l : Fin d, ‖B r l‖ ^ 2) = (1 : ℝ) ∧\n    (∀ s, channelDistinguishabilityHasAction T (J s)) ∧\n    ∀ s t : Fin n, s ≠ t → output s * output t = 0\n\n/-- Every integer in the proposed range occurs as an exact maximum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d → ∀ n : ℕ, d ≤ n → n ≤ d ^ 2 →\n    ∃ T : Matrix (Fin d) (Fin d) ℝ,\n      channelDistinguishabilityUnistochastic T ∧\n      channelDistinguishabilityAdmits T n ∧\n      ¬ channelDistinguishabilityAdmits T (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "98c8768927e64c67bc70a25b71738f888929cea13b7d524b5dddac64ba3347c4"
+  },
+  "target_id": "proposition"
+}
